@@ -1,1 +1,1 @@
-Welcome to the CoolMovie wiki!
+# CoolMovie
