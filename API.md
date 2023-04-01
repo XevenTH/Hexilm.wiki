@@ -12,7 +12,7 @@ Request :
 ```
 Content-Type : multipart/form-data  
 ```
-&ensp;&ensp;&ensp;&ensp; Endpoint ini menerima **BLob** yang akan dilakukan stream reader di bagian backend. Dengan melakukan **append** saat melakukan request dengan nama data **"File"**. Perhatikan nama file yang akan di append saat melakukan request. **JIKA NAMA FILE TIDAK SAMA MAKA STREAM TIDAK AKAN BISA MEMBACA**. Kurang lebih penulisan akan menjadi seperti ini.  
+&ensp;&ensp;&ensp;&ensp; Endpoint ini menerima **BLob** yang akan dilakukan stream reader di bagian backend. Dengan melakukan **append** saat melakukan request dengan nama data **"File"**. Perhatikan nama Blob yang akan di append saat melakukan request. **JIKA NAMA FILE TIDAK SAMA MAKA STREAM TIDAK AKAN BISA MEMBACA**. Kurang lebih penulisan akan menjadi seperti ini.  
 ```JavaScript
 let formData = new FormData();
         formData.append('File', Blob);
