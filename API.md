@@ -16,7 +16,7 @@ Content-Type : multipart/form-data
 ```JavaScript
 let formData = new FormData();
         formData.append('File', Blob);
-        return axios.post<Photo>('photos', formData, {
+        return axios.post<Photo>('/photos/profile-upload', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
         })
 ```
