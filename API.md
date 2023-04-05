@@ -7,7 +7,7 @@
 
 ## 1. Photo
 
-### photos/profile-upload 
+### [POST] photos/profile-upload 
 Request : 
 ```
 Content-Type : multipart/form-data  
@@ -21,8 +21,12 @@ let formData = new FormData();
         })
 ```
 
-### photos/{publicId}/profile-delete
+### [DELETE] photos/{publicId}/profile-delete
 &ensp;&ensp;&ensp;&ensp; Endpoint digunakan untuk menghapus foto yang dimiliki user. Jika bukan user yang mimiliki foto tersebut, maka user tidak bisa menghapus foto. **FOTO TIDAK AKAN BISA DIHAPUS JIKA DIA MAIN FOTO**. Request akan disupply melalui route {publicId} yang akan digunakan backend untuk berkomunikasi dengan Cloudinary.
 
 ### photos/{publicId}/profile-manage-main
 &ensp;&ensp;&ensp;&ensp; Satu endPoint ini akan digunakan untuk mengganti main photo yang sudah ada ke foto yang baru. **USER TIDAK AKAN BISA SET MAIN FOTO JIKA FOTO SUDAH DALAM STATUS MAIN**, Request akan disupply melalui route {publicId} yang akan digunakan backend untuk berkomunikasi dengan database.
+
+## 2. Profile
+### [PUT] profile/
+&ensp;&ensp;&ensp;&ensp; Endpoint ini hanya perlu supply body request yang akan digunakan untuk mengupdate entity yang ada di database. Backend hanya perlu token dari setiap user untuk tahu mana entity yang tepat di database untuk di update.
