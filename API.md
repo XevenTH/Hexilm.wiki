@@ -19,7 +19,7 @@ POST http://localhost:5000/api/v2/upload?mode={mode}
 
 Jika request berhasil, maka response yang dihasilkan berupa JSON dengan property PublicId dan Url. PublicId adalah id publik dari foto yang diunggah, sedangkan Url adalah URL foto yang dapat diakses. Jika terdapat kesalahan pada request, maka response akan berisi pesan error.
 
-## Contoh Penggunaan
+### Contoh Penggunaan
 ```
 POST http://localhost:5000/api/v2/upload?mode={mode}
 
