@@ -31,22 +31,22 @@ Contoh response error:
 }
 ```
 
-Dokumentasi Endpoint Save Photo:
+## Save Photo TO Database
 
 Endpoint Save Photo digunakan untuk menyimpan foto baru ke dalam database. Endpoint ini hanya dapat diakses oleh pengguna dengan peran 'admin'. Parameter yang diizinkan adalah 'movie', 'actor', atau 'director'.
 
-Request:
+### Request:
 - Method: PUT
-- Endpoint: /save
+- Endpoint: http://localhost:5000/api/v2/save
 - Header: Authorization dengan token JWT
 - Body: PhotoResponder (berisi PublicId dan Url foto)
 - Query: PhotoQuery (berisi 'to' dan 'id' jika parameter adalah 'actor', 'director', atau 'movie')
 
-Response:
+### Response:
 - Jika berhasil, status code 200 dan ResultValidator<Unit> dengan Value Unit
 - Jika gagal, status code 400 dan ResultValidator<Unit> dengan pesan error
 
-Penggunaan:
+### Penggunaan:
 - Pastikan sudah memiliki token JWT dengan peran 'admin'
 - Kirimkan request dengan method PUT ke /save dengan menyertakan header Authorization dan body PhotoResponder
 - Jika ingin menyimpan foto ke 'movie', 'actor', atau 'director', sertakan parameter 'to' dan 'id' pada query
