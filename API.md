@@ -4,20 +4,16 @@
 
 Endpoint ini digunakan untuk mengunggah foto ke server. Terdapat tiga mode foto yang dapat dipilih yaitu square, landscape, atau portrait.
 
-## URL Endpoint
+### URL Endpoint
 POST http://localhost:5000/api/v2/upload?mode={mode}
 
-## Parameter
+### Parameter
 - file: file foto yang akan diunggah dalam bentuk form-data.
 - query (string mode):
   - square, landscape, portrait
 
-## Authorization
+### Authorization
 - Role: "admin" | "user"
-
-## Respons
-- Jika berhasil: status kode 200 dan pesan sukses.
-- Jika gagal: status kode 400 atau 404 dan pesan kesalahan.
 
 ### Response
 
@@ -70,23 +66,23 @@ response error:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; point ini digunakan untuk menghapus sebuah foto dengan public ID tertentu, dan beberapa parameter foto yang dibutuhkan. Endpoint ini hanya dapat diakses oleh pengguna dengan peran "admin" dan hanya jika parameter yang dibutuhkan adalah "movie", "actor", atau "director". Jika parameter selain itu diberikan, maka endpoint akan memberikan respons dengan status kode 400.
 
-## URL Endpoint
+### URL Endpoint
 DELETE /photos/{publicId}
 
-## Parameter
+### Parameter
 - publicId: string (wajib) - Public ID foto yang akan dihapus.
 - query (dari tipe PhotoQuery):
   - id: string (wajib) - ID dari parameter foto yang akan dihapus.
   - to: string (wajib) - Parameter yang diberikan harus "movie", "actor", atau "director".
 
-## Authorization
+### Authorization
 - Role: "admin"
 
-## Respons
+### Respons
 - Jika berhasil: status kode 200 dan pesan sukses.
 - Jika gagal: status kode 400 atau 404 dan pesan kesalahan.
 
-## Contoh Penggunaan
+### Contoh Penggunaan
 ```
 DELETE /photos/abc123?to=actor&id=5
 
