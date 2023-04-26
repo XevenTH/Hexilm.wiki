@@ -1,3 +1,5 @@
+# Photo Endpoints
+
 ## Endpoint Upload Foto
 
 Endpoint ini digunakan untuk mengunggah foto ke server. Terdapat tiga jenis mode yang dapat dipilih yaitu square, landscape, atau portrait.
@@ -5,7 +7,7 @@ Endpoint ini digunakan untuk mengunggah foto ke server. Terdapat tiga jenis mode
 ### Request
 
 - Method: POST
-- URL: /upload
+- URL: http://localhost:5000/api/v2/upload
 - Header: -
 - Body: 
     - file: file foto yang akan diunggah dalam bentuk form-data
