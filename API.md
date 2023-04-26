@@ -1,6 +1,6 @@
 # Photo Endpoints
 
-## Endpoint Upload Foto
+## Upload To Cloudinary
 
 Endpoint ini digunakan untuk mengunggah foto ke server. Terdapat tiga jenis mode yang dapat dipilih yaitu square, landscape, atau portrait.
 
