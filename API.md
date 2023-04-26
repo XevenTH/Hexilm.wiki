@@ -2,7 +2,7 @@ Tentu saja, berikut adalah dokumentasi menggunakan syntax Markdown GitHub:
 
 ## API Endpoints
 
-### Upload Photo Profile
+### Upload Photo
 
 Endpoint ini digunakan untuk mengunggah foto profil pengguna.
 
