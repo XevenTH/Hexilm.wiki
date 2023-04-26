@@ -24,9 +24,9 @@ POST http://localhost:5000/api/v2/upload?mode={mode}
 ### Contoh Penggunaan
 ```http
 POST http://localhost:5000/api/v2/upload?mode=square HTTP/1.1
-
-Headers:
-Authorization: Bearer [access_token]
+Host: example.com
+Content-Type: multipart/form-data
+Authorization: Bearer <access_token>
 
 Body: form-data
 - file: foto.jpg
@@ -77,7 +77,7 @@ Respon:
 
 
 ### URL Endpoint
-DELETE /photos/{publicId}
+DELETE http://localhost:5000/api/photos/{publicId}
 
 ### Parameter
 - publicId: string (wajib) - Public ID foto yang akan dihapus.
@@ -85,22 +85,23 @@ DELETE /photos/{publicId}
   - id: string (wajib) - ID dari parameter foto yang akan dihapus.
   - to: string (wajib) - Parameter yang diberikan harus "movie", "actor", atau "director".
 
-### Authorization
-- Role: "admin"
+### Otorisasi
+- Role: "admin" | "user"
 
-### Respons
-- Jika berhasil: status kode 200 dan pesan sukses.
-- Jika gagal: status kode 400 atau 404 dan pesan kesalahan.
+### Response
+
+- `200 OK`: status kode 200 dan pesan sukses.
+- `400 Bad Request`: Jika terjadi kesalahan saat menyimpan foto di database atau query `to` tidak sesuai.
+- `404 Not Found`: Jika pengguna atau foto tidak ditemukan.
 
 ### Contoh Penggunaan
-```
-DELETE /photos/abc123?to=actor&id=5
+```http
+DELETE /photos/abc123?to=actor&id=5 HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Authorization: Bearer <access_token>
 
-Headers:
-Authorization: Bearer [access_token]
-
-Body:
-tidak ada
+Body: tidak ada
 
 Respon:
 {
@@ -117,8 +118,7 @@ Respon:
 Endpoint ini digunakan untuk mengatur foto utama pengguna. Pengguna dapat menetapkan foto utama mereka dengan mengirimkan ID foto publik ke endpoint ini. 
 
 ### Endpoint
-
-`PUT /api/photos/{publicId}/manage-main`
+PUT http://localhost:5000/api/{publicId}/manage-main
 
 ### Parameter
 
@@ -138,6 +138,9 @@ Host: example.com
 Content-Type: application/json
 Authorization: Bearer <access_token>
 
+body: tidak ada
+
+Respon:
 {
     "publicId": "12345"
 }
