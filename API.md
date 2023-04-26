@@ -1,54 +1,30 @@
-Tentu saja, berikut adalah dokumentasi menggunakan syntax Markdown GitHub:
+## Endpoint Upload Foto
 
-## API Endpoints
+Endpoint ini digunakan untuk mengunggah foto ke server. Terdapat tiga jenis mode yang dapat dipilih yaitu square, landscape, atau portrait.
 
-### Upload Photo
+### Request
 
-Endpoint ini digunakan untuk mengunggah foto profil pengguna.
+- Method: POST
+- URL: /upload
+- Header: -
+- Body: 
+    - file: file foto yang akan diunggah dalam bentuk form-data
+    - mode: mode foto yang diinginkan (square, landscape, atau portrait) dalam bentuk query parameter
 
-- **URL**
+### Response
 
-  `/upload`
+Jika request berhasil, maka response yang dihasilkan akan berupa JSON yang memiliki dua property yaitu PublicId dan Url. PublicId adalah id publik dari foto yang diunggah, sedangkan Url adalah URL foto yang dapat diakses. Jika terdapat kesalahan pada request, maka response akan berisi pesan error.
 
-- **Method**
-
-  `POST`
-
-- **Request Headers**
-
-  Tidak diperlukan
-
-- **Request Body**
-
-  | Field | Type | Description |
-  | ---- | ---- | ----------- |
-  | file | form-data | File gambar untuk diunggah |
-  
-- **Request Query Parameters**
-
-  | Parameter | Type | Description |
-  | --------- | ---- | ----------- |
-  | mode | string | Mode pengunggahan gambar (square, landscape, portrait) |
-
-- **Response**
-
-  | HTTP Code | Type | Description |
-  | --------- | ---- | ----------- |
-  | 200       | object | Berhasil mengunggah gambar |
-  | 400       | object | Gagal mengunggah gambar |
-
-- **Sample Call**
-
-  ```csharp
-  [HttpPost("upload")]
-  public async Task<ActionResult<PhotoResponder>> PostPhotoProfile([FromForm] PhotoUploadModel file, [FromQuery][BindRequired] string mode)
-  {
-      if (file == null || file.File == null || file.File.Length == 0) return BadRequest(CreateResponse(400, "Please Proveide Photo Image"));
-
-      using Stream fileStream = file.File.OpenReadStream();
-
-      var result = await Mediator.Send(new Upload.Command { File = fileStream, FileName = file.File.Name, Param = mode });
-
-      return GetResult(result);
-  }
-  ```
+Contoh response sukses:
+```
+{
+    "PublicId": "abc123",
+    "Url": "https://example.com/photos/abc123"
+}
+```
+Contoh response error:
+```
+{
+    "error": "Please provide the correct parameters."
+}
+```
