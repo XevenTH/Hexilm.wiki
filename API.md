@@ -1,32 +1,123 @@
-# CoolMovie API Docs (V2)
+Tentu saja, berikut adalah dokumentasi menggunakan syntax Markdown GitHub:
 
-**Base Endpoint : http://localhost:500/api/v2/**  
-**Authentication : Bearer {token}**  
+## API Endpoints
 
-&ensp;&ensp;&ensp;&ensp; Dokumentasi ini digunakan untuk para kontributor yang berkontribusi terhadap projek ini. Tidak semua API akan dijelaskan di sini, Karena sudah ada Swagger UI yang membantu para kontributor terutama Frontend. Jika memang masih kurang jelas dan butuh bantuan silahkan hubungi owner.
+### Upload Photo Profile
 
-## 1. Photo
+Endpoint ini digunakan untuk mengunggah foto profil pengguna.
 
-### [POST] photos/profile-upload 
-Request : 
-```
-Content-Type : multipart/form-data  
-```
-&ensp;&ensp;&ensp;&ensp; Endpoint ini menerima **BLob** dan resolusi maksimal adalah 500x500, jika lebih makan akan di potong secara otomatis di bagian wajah. data akan dilakukan stream reader di bagian backend. Dengan melakukan **append** saat melakukan request dengan nama data **"File"**. Perhatikan nama Blob yang akan di append saat melakukan request. **JIKA NAMA FILE TIDAK SAMA MAKA STREAM TIDAK AKAN BISA MEMBACA**. Kurang lebih penulisan akan menjadi seperti ini.  
-```JavaScript
-let formData = new FormData();
-        formData.append('File', Blob);
-        return axios.post<Photo>('/photos/profile-upload', formData, {
-            headers: { 'Content-Type': 'multipart/form-data' }
-        })
-```
+- **URL**
 
-### [DELETE] photos/{publicId}/profile-delete
-&ensp;&ensp;&ensp;&ensp; Endpoint digunakan untuk menghapus foto yang dimiliki user. Jika bukan user yang mimiliki foto tersebut, maka user tidak bisa menghapus foto. **FOTO TIDAK AKAN BISA DIHAPUS JIKA DIA MAIN FOTO**. Request akan disupply melalui route {publicId} yang akan digunakan backend untuk berkomunikasi dengan Cloudinary.
+  `/upload`
 
-### photos/{publicId}/profile-manage-main
-&ensp;&ensp;&ensp;&ensp; Satu endPoint ini akan digunakan untuk mengganti main photo yang sudah ada ke foto yang baru. **USER TIDAK AKAN BISA SET MAIN FOTO JIKA FOTO SUDAH DALAM STATUS MAIN**, Request akan disupply melalui route {publicId} yang akan digunakan backend untuk berkomunikasi dengan database.
+- **Method**
 
-## 2. Profile
-### [PUT] profile/
-&ensp;&ensp;&ensp;&ensp; Endpoint ini hanya perlu supply body request yang akan digunakan untuk mengupdate entity yang ada di database. Backend hanya perlu token dari setiap user untuk tahu mana entity yang tepat di database untuk di update.
+  `POST`
+
+- **Request Headers**
+
+  Tidak diperlukan
+
+- **Request Body**
+
+  | Field | Type | Description |
+  | ---- | ---- | ----------- |
+  | file | form-data | File gambar untuk diunggah |
+  
+- **Request Query Parameters**
+
+  | Parameter | Type | Description |
+  | --------- | ---- | ----------- |
+  | mode | string | Mode pengunggahan gambar (square, landscape, portrait) |
+
+- **Response**
+
+  | HTTP Code | Type | Description |
+  | --------- | ---- | ----------- |
+  | 200       | object | Berhasil mengunggah gambar |
+  | 400       | object | Gagal mengunggah gambar |
+
+- **Sample Call**
+
+  ```csharp
+  [HttpPost("upload")]
+  public async Task<ActionResult<PhotoResponder>> PostPhotoProfile([FromForm] PhotoUploadModel file, [FromQuery][BindRequired] string mode)
+  {
+      if (file == null || file.File == null || file.File.Length == 0) return BadRequest(CreateResponse(400, "Please Proveide Photo Image"));
+
+      using Stream fileStream = file.File.OpenReadStream();
+
+      var result = await Mediator.Send(new Upload.Command { File = fileStream, FileName = file.File.Name, Param = mode });
+
+      return GetResult(result);
+  }
+  ```
+  
+### Upload Photo
+
+Endpoint ini digunakan untuk mengunggah foto.
+
+- **URL**
+
+  `/upload/photo`
+
+- **Method**
+
+  `POST`
+
+- **Request Headers**
+
+  Tidak diperlukan
+
+- **Request Body**
+
+  | Field | Type | Description |
+  | ---- | ---- | ----------- |
+  | file | form-data | File gambar untuk diunggah |
+  
+- **Request Query Parameters**
+
+  | Parameter | Type | Description |
+  | --------- | ---- | ----------- |
+  | mode | string | Mode pengunggahan gambar (square, landscape, portrait) |
+
+- **Response**
+
+  | HTTP Code | Type | Description |
+  | --------- | ---- | ----------- |
+  | 200       | object | Berhasil mengunggah gambar |
+  | 400       | object | Gagal mengunggah gambar |
+
+- **Sample Call**
+
+  ```csharp
+  [HttpPost("upload/photo")]
+  public async Task<ActionResult<PhotoResponder>> PostPhoto([FromForm] PhotoUploadModel file, [FromQuery][BindRequired] string mode)
+  {
+      if (file == null || file.File == null || file.File.Length == 0) return BadRequest(CreateResponse(400, "Please Proveide Photo Image"));
+
+      using Stream fileStream = file.File.OpenReadStream();
+
+      var result = await Mediator.Send(new Upload.Command { File = fileStream, FileName = file.File.Name, Param = mode });
+
+      return GetResult(result);
+  }
+  ```
+
+## Classes
+
+### Upload
+
+Kelas ini bertanggung jawab untuk mengunggah foto.
+
+- **Classes**
+
+  - `Command`
+  
+    Kelas `Command` digunakan untuk mendefinisikan parameter input untuk mengunggah foto.
+    
+    | Field | Type | Description |
+    | ----- | ---- | ----------- |
+    | File | Stream | Stream file foto yang akan diunggah |
+    | FileName | string | Nama file foto yang akan diunggah |
+    | Param | string | Parameter untuk mengunggah foto dalam
