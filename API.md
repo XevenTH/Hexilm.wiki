@@ -1,6 +1,6 @@
 # Photo Endpoints
 
-## Unggah ke Cloudinary
+## Save To Cloudinary
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Endpoint ini digunakan untuk mengunggah foto ke server. Terdapat tiga mode foto yang dapat dipilih yaitu kotak (square), landscape, atau potret (portrait). **PERHATIKAN JIKA NAMA BERBEDA DENGAN APA YANG ADA DI CONTOH PENGGUNAAN, MAKA BACKEND TIDAK AKAN BISA MEMBACANYA**
 
@@ -9,7 +9,7 @@ POST http://localhost:5000/api/v2/upload?mode={mode}
 
 ### Parameter
 - file: file foto yang akan diunggah dalam bentuk form-data.
-- query (string mode):
+- query (mode):
   - square, landscape, portrait
 
 ### Otorisasi
@@ -20,6 +20,7 @@ POST http://localhost:5000/api/v2/upload?mode={mode}
 - `200 OK`: Jika foto berhasil di upload di cloudinary dan mengembalikan response.
 - `400 Bad Request`: Jika terjadi kesalahan saat menyimpan foto di cloudinary atau tidak ada file yang di body.
 - `404 Not Found`: Jika pengguna atau foto tidak ditemukan.
+- `401 Unauthorized`: Belum mempunyai access token atau access token expired.
 
 ### Contoh Penggunaan
 ```http
@@ -44,27 +45,54 @@ Respon:
 
 
 
-## Save Photo TO Database
+## Save Photo T Database
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Endpoint Save Photo digunakan untuk menyimpan foto baru ke dalam database. Endpoint ini hanya dapat diakses oleh pengguna dengan peran 'admin' dengan Parameter yang diizinkan adalah 'movie', 'actor', atau 'director'. Sedangkan dengan Parameter 'user', 'user' maupun 'admin' bisa mengaksesnya.
 
-### Request:
-- Method: PUT
-- Endpoint: http://localhost:5000/api/v2/save
-- Header: Authorization dengan token JWT
-- Body: PhotoResponder (berisi PublicId dan Url foto)
-- Query: PhotoQuery (berisi 'to' dan 'id' jika parameter adalah 'actor', 'director', atau 'movie')
+### URL Endpoint
+POST http://localhost:5000/api/photos/save?id=1&to=actor
 
-### Response:
-- Jika berhasil, status code 200 dan ResultValidator<Unit> dengan Value Unit
-- Jika gagal, status code 400 dan ResultValidator<Unit> dengan pesan error
+### Parameter
+- Body:
+```json
+{
+    "PublicId": "abc123",
+    "Url": "https://example.com/photos/abc123"
+} 
+```
+- query (dari tipe PhotoQuery):
+  - id: string (wajib) - ID dari masing - masing .
+  - to: string (wajib) - Parameter yang diberikan harus "movie", "actor", atau "director".
 
-### Penggunaan:
-- Pastikan sudah memiliki token JWT dengan peran 'admin'
-- Kirimkan request dengan method PUT ke /save dengan menyertakan header Authorization dan body PhotoResponder
-- Jika ingin menyimpan foto ke 'movie', 'actor', atau 'director', sertakan parameter 'to' dan 'id' pada query
-- Jika parameter tidak sesuai, akan mengembalikan pesan error
-- Jika berhasil, akan mengembalikan status code 200 dan Value Unit
+### Otorisasi
+- Role: "admin" | "user"
+
+### Response
+
+- `200 OK`: Jika foto berhasil di simpan ke Database.
+- `400 Bad Request`: Jika terjadi kesalahan saat menyimpan foto di database/tidak ada file yang di body/query parameter tidak sesuai.
+- `404 Not Found`: Jika entity dari ID yang diberikan tidak ditemukan.
+- `403 Forbidden`: User mengakses endpoint yang tidak sesuai dengan rolenya.
+- `401 Unauthorized`: Belum mempunyai access token atau access token expired.
+
+### Contoh Penggunaan
+```http
+POST http://localhost:5000/api/photos/save?id=1&to=actor HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Authorization: Bearer <access_token>
+
+Body: 
+{
+    "PublicId": "abc123",
+    "Url": "https://example.com/photos/abc123"
+} 
+
+Respon:
+{
+    "message": "Success"
+}
+```
 
 
 
@@ -93,6 +121,8 @@ DELETE http://localhost:5000/api/photos/{publicId}
 - `200 OK`: status kode 200 dan pesan sukses.
 - `400 Bad Request`: Jika terjadi kesalahan saat menyimpan foto di database atau query `to` tidak sesuai.
 - `404 Not Found`: Jika pengguna atau foto tidak ditemukan.
+- `403 Forbidden`: User mengakses endpoint dengan query yang tidak sesuai dengan rolenya.
+- `401 Unauthorized`: Belum mempunyai access token atau access token expired.
 
 ### Contoh Penggunaan
 ```http
@@ -117,18 +147,22 @@ Respon:
 
 Endpoint ini digunakan untuk mengatur foto utama pengguna. Pengguna dapat menetapkan foto utama mereka dengan mengirimkan ID foto publik ke endpoint ini. 
 
-### Endpoint
+### URL Endpoint
 PUT http://localhost:5000/api/{publicId}/manage-main
 
 ### Parameter
 
 - `publicId` (string, required): ID foto publik yang ingin dijadikan sebagai foto utama.
 
+### Otorisasi
+- Role: "admin" | "user"
+
 ### Response
 
 - `200 OK`: Jika pengaturan foto utama berhasil disimpan.
 - `400 Bad Request`: Jika terjadi kesalahan saat menyimpan pengaturan foto utama.
 - `404 Not Found`: Jika pengguna atau foto tidak ditemukan.
+- `401 Unauthorized`: Belum mempunyai access token atau access token expired.
 
 ### Contoh Penggunaan
 
