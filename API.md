@@ -45,12 +45,12 @@ Respon:
 
 
 
-## Save Photo T Database
+## Save Photo To Database
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Endpoint Save Photo digunakan untuk menyimpan foto baru ke dalam database. Endpoint ini hanya dapat diakses oleh pengguna dengan peran 'admin' dengan Parameter yang diizinkan adalah 'movie', 'actor', atau 'director'. Sedangkan dengan Parameter 'user', 'user' maupun 'admin' bisa mengaksesnya.
 
 ### URL Endpoint
-POST http://localhost:5000/api/photos/save?id=1&to=actor
+PUT http://localhost:5000/api/photos/save?id=1&to=actor
 
 ### Parameter
 - Body:
@@ -77,7 +77,7 @@ POST http://localhost:5000/api/photos/save?id=1&to=actor
 
 ### Contoh Penggunaan
 ```http
-POST http://localhost:5000/api/photos/save?id=1&to=actor HTTP/1.1
+PUT http://localhost:5000/api/photos/save?id=1&to=actor HTTP/1.1
 Host: example.com
 Content-Type: application/json
 Authorization: Bearer <access_token>
