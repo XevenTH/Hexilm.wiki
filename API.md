@@ -61,7 +61,7 @@ PUT http://localhost:5000/api/photos/save?id=1&to=actor
 } 
 ```
 - query (dari tipe PhotoQuery):
-  - id: string (wajib) - ID dari masing - masing .
+  - id: string (wajib) - ID dari masing - masing "to" yang dipilih.
   - to: string (wajib) - Parameter yang diberikan harus "movie", "actor", atau "director".
 
 ### Otorisasi
